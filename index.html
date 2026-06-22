@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prachi (Eva) — PM Intern Candidate | Tessera Labs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --near-black: #0e0e0e;
+    --surface: #141414;
+    --surface-2: #1a1a1a;
+    --border: rgba(255,255,255,0.08);
+    --border-bright: rgba(255,255,255,0.18);
+    --white: #ffffff;
+    --white-80: rgba(255,255,255,0.8);
+    --white-50: rgba(255,255,255,0.5);
+    --white-25: rgba(255,255,255,0.25);
+    --white-10: rgba(255,255,255,0.07);
+    --accent: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* GRID TEXTURE */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(8,8,8,0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 600; letter-spacing: -0.3px;
+    color: var(--white); text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 26px; height: 26px;
+    border: 1.5px solid var(--white-50);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-mark svg { width: 12px; height: 12px; }
+  .nav-right {
+    display: flex; align-items: center; gap: 24px;
+  }
+  .nav-label {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+    color: var(--white-50);
+    text-transform: uppercase;
+  }
+  .nav-cta {
+    font-size: 13px; font-weight: 500;
+    color: var(--black);
+    background: var(--white);
+    padding: 8px 18px; border-radius: 4px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 160px 48px 80px;
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-inner { display: flex; flex-direction: column; justify-content: center; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--white-50);
+    margin-bottom: 32px;
+  }
+  .hero-tag span {
+    width: 20px; height: 1px; background: var(--white-25);
+  }
+  .hero-headline {
+    font-size: clamp(44px, 6.5vw, 80px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -3px;
+    max-width: 900px;
+    margin-bottom: 32px;
+  }
+  .hero-headline .dim { color: var(--white-25); }
+  .hero-sub {
+    font-size: 17px; line-height: 1.7;
+    color: var(--white-50); max-width: 520px;
+    margin-bottom: 48px; font-weight: 400;
+  }
+  .hero-sub strong { color: var(--white-80); font-weight: 500; }
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .btn-white {
+    font-size: 14px; font-weight: 600;
+    color: var(--black); background: var(--white);
+    padding: 12px 24px; border-radius: 4px;
+    text-decoration: none; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: opacity 0.15s;
+  }
+  .btn-white:hover { opacity: 0.88; }
+  .btn-outline-white {
+    font-size: 14px; font-weight: 500;
+    color: var(--white-50);
+    border: 1px solid var(--border-bright);
+    padding: 12px 24px; border-radius: 4px;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .btn-outline-white:hover { color: var(--white); border-color: var(--white-50); }
+
+  /* TICKER / STATS BAR */
+  .stats-bar {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    margin-top: 80px;
+  }
+  .stat-cell {
+    padding: 32px 40px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-num {
+    font-size: 40px; font-weight: 700; letter-spacing: -2px;
+    color: var(--white); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-desc {
+    font-size: 13px; color: var(--white-50); line-height: 1.5;
+  }
+
+  /* SECTION WRAPPER */
+  .section-wrap {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto;
+    padding: 100px 48px;
+  }
+
+  /* SECTION LABEL */
+  .s-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--white-25);
+    margin-bottom: 48px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .s-label::after {
+    content: '';
+    flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* BRUTAL ANALYSIS SECTION */
+  .analysis-section {
+    background: var(--near-black);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .analysis-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    margin-top: 16px;
+  }
+  .analysis-cell {
+    background: var(--surface);
+    padding: 36px 32px;
+  }
+  .cell-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--white-25);
+    margin-bottom: 12px;
+  }
+  .cell-q {
+    font-size: 18px; font-weight: 600; line-height: 1.3;
+    margin-bottom: 16px; letter-spacing: -0.3px;
+  }
+  .cell-a {
+    font-size: 14px; color: var(--white-50); line-height: 1.7;
+  }
+  .cell-a strong { color: var(--white-80); font-weight: 500; }
+
+  /* FIT MAPPING */
+  .fit-row {
+    display: grid; grid-template-columns: 280px 1fr; gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .fit-req {
+    background: var(--surface);
+    padding: 32px 28px;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .fit-req-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--white-25);
+    margin-bottom: 10px;
+  }
+  .fit-req-text {
+    font-size: 14px; color: var(--white-80); line-height: 1.5; font-weight: 500;
+  }
+  .fit-badge {
+    display: inline-block; margin-top: 16px;
+    font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px; border-radius: 3px;
+    background: rgba(255,255,255,0.06);
+    color: var(--white-50);
+    border: 1px solid var(--border-bright);
+  }
+  .fit-proof {
+    background: var(--near-black);
+    padding: 32px 36px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .fit-proof-headline {
+    font-size: 20px; font-weight: 600; letter-spacing: -0.5px;
+    line-height: 1.3;
+  }
+  .fit-proof-body {
+    font-size: 14px; color: var(--white-50); line-height: 1.7;
+  }
+  .fit-proof-quote {
+    font-size: 13px; color: var(--white-80);
+    border-left: 2px solid var(--white-25);
+    padding-left: 16px;
+    font-style: italic; line-height: 1.6;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 500;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-bright);
+    color: var(--white-50);
+    padding: 4px 12px; border-radius: 3px;
+  }
+
+  /* AUDIENCE SECTIONS */
+  .audience-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+  }
+  .audience-card {
+    background: var(--surface);
+    padding: 36px 28px;
+  }
+  .aud-role {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--white-25);
+    margin-bottom: 16px;
+  }
+  .aud-hook {
+    font-size: 17px; font-weight: 600; letter-spacing: -0.3px;
+    line-height: 1.3; margin-bottom: 16px;
+  }
+  .aud-body {
+    font-size: 13px; color: var(--white-50); line-height: 1.7;
+  }
+  .aud-body strong { color: var(--white-80); font-weight: 500; }
+
+  /* HOLY SHIT SECTION */
+  .holy-shit {
+    background: var(--white);
+    color: var(--black);
+    position: relative; z-index: 1;
+  }
+  .holy-shit .section-wrap { padding: 80px 48px; }
+  .hs-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: rgba(0,0,0,0.35);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hs-label::after {
+    content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.1);
+  }
+  .hs-headline {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; letter-spacing: -2px;
+    line-height: 1.05; max-width: 800px;
+    margin-bottom: 24px; color: var(--black);
+  }
+  .hs-sub {
+    font-size: 16px; line-height: 1.7;
+    color: rgba(0,0,0,0.55); max-width: 600px;
+    margin-bottom: 40px;
+  }
+  .hs-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px;
+    background: rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px; overflow: hidden;
+  }
+  .hs-cell {
+    background: #f8f8f8;
+    padding: 32px 28px;
+  }
+  .hs-cell-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: rgba(0,0,0,0.3); margin-bottom: 12px;
+  }
+  .hs-cell-title {
+    font-size: 15px; font-weight: 600; margin-bottom: 10px;
+    color: var(--black);
+  }
+  .hs-cell-body {
+    font-size: 13px; color: rgba(0,0,0,0.55); line-height: 1.6;
+  }
+
+  /* CTA */
+  .cta-section {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+  }
+  .cta-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 100px 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .cta-headline {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; letter-spacing: -2px; line-height: 1.05;
+  }
+  .cta-headline .dim { color: var(--white-25); }
+  .cta-right {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .cta-body {
+    font-size: 15px; color: var(--white-50); line-height: 1.7;
+  }
+  .cta-contact-row {
+    display: flex; flex-direction: column; gap: 8px; margin-top: 8px;
+  }
+  .contact-line {
+    font-size: 13px; color: var(--white-50);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .contact-line a { color: var(--white-80); text-decoration: none; }
+  .contact-line a:hover { color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--white-25);
+    max-width: 100%;
+    flex-wrap: wrap; gap: 12px;
+  }
+  footer a { color: var(--white-25); text-decoration: none; }
+  footer a:hover { color: var(--white-50); }
+
+  /* SCROLL FADE */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .hero { padding: 120px 24px 60px; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .stat-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .section-wrap { padding: 72px 24px; }
+    .analysis-grid, .audience-grid, .hs-grid { grid-template-columns: 1fr; }
+    .fit-row { grid-template-columns: 1fr; }
+    .fit-req { border-right: none; border-bottom: 1px solid var(--border); }
+    .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+    footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 1L11 4V8L6 11L1 8V4L6 1Z" stroke="white" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+    tessera
+  </a>
+  <div class="nav-right">
+    <span class="nav-label">PM Intern Application</span>
+    <a href="mailto:pprachi1510@gmail.com" class="nav-cta">Contact Prachi</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative; z-index:1;">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag"><span></span>Product Manager Intern · Fall 2026</div>
+      <h1 class="hero-headline">
+        Enterprise AI<br>
+        needs PMs who<br>
+        <span class="dim">already shipped.</span>
+      </h1>
+      <p class="hero-sub">
+        I'm Prachi. At Tesla I owned PRDs for a real-time fleet platform serving <strong>UPS, FedEx, and PepsiCo.</strong> At Cal State I led a BI migration across <strong>23 enterprise campuses.</strong> Right now I'm building and evaluating AI tools at Purdue. Tessera is the exact next step.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:pprachi1510@gmail.com" class="btn-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          Let's Talk
+        </a>
+        <a href="https://www.linkedin.com/in/prachi-eva/" target="_blank" class="btn-outline-white">
+          View LinkedIn
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="stats-bar fade-up">
+      <div class="stat-cell">
+        <div class="stat-num">13</div>
+        <div class="stat-desc">Enterprise customers onboarded at Tesla (UPS, FedEx, PepsiCo)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">23</div>
+        <div class="stat-desc">Campus BI migration led end-to-end across California</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">83%</div>
+        <div class="stat-desc">Target downtime reduction from PRDs I authored at Tesla</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$9M+</div>
+        <div class="stat-desc">Funding evaluated, analyzed, and presented to executive leadership</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY I FIT -->
+<div class="analysis-section">
+  <div class="section-wrap">
+    <div class="s-label">Requirement mapping</div>
+
+    <!-- R1 -->
+    <div class="fit-row fade-up">
+      <div class="fit-req">
+        <div>
+          <div class="fit-req-label">Tessera needs</div>
+          <div class="fit-req-text">Product discovery through customer research, competitive analysis, and market insights</div>
+        </div>
+        <span class="fit-badge">Direct match</span>
+      </div>
+      <div class="fit-proof">
+        <div class="fit-proof-headline">Discovery at enterprise scale across 23 stakeholder groups</div>
+        <div class="fit-proof-body">Most PM interns run discovery with 5 users and call it research. I ran discovery across 23 university campuses, each with its own leadership, workflows, and data requirements. That is the same complexity as a multi-tenant enterprise SaaS product.</div>
+        <div class="fit-proof-quote">Used 10 years of student data to identify product gaps and build a roadmap that leadership actually funded and executed on.</div>
+        <div class="tag-row">
+          <span class="tag">Stakeholder interviews</span>
+          <span class="tag">Usage data synthesis</span>
+          <span class="tag">Multi-tenant complexity</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- R2 -->
+    <div class="fit-row fade-up">
+      <div class="fit-req">
+        <div>
+          <div class="fit-req-label">Tessera needs</div>
+          <div class="fit-req-text">Define product requirements and user stories with engineers and designers</div>
+        </div>
+        <span class="fit-badge">Strongest signal</span>
+      </div>
+      <div class="fit-proof">
+        <div class="fit-proof-headline">Wrote PRDs for a real-time enterprise platform at Tesla. Not a class project.</div>
+        <div class="fit-proof-body">I owned product requirements for the predictive fleet management platform inside the Tesla Semi app. Real engineers. Real timelines. Real enterprise customers depending on the output. The product requirement was targeting an 83% reduction in truck downtime across Fortune 500 fleets.</div>
+        <div class="fit-proof-quote">Tessera builds multi-agent systems that automate enterprise workflows. I have already written the specs that enterprise engineers build from. The format is the same, the stakes are the same.</div>
+        <div class="tag-row">
+          <span class="tag">PRD authorship</span>
+          <span class="tag">Engineering partnership</span>
+          <span class="tag">Enterprise platform</span>
+          <span class="tag">Real-time systems</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- R3 -->
+    <div class="fit-row fade-up">
+      <div class="fit-req">
+        <div>
+          <div class="fit-req-label">Tessera needs</div>
+          <div class="fit-req-text">Analyze product usage data and customer feedback to identify improvement opportunities</div>
+        </div>
+        <span class="fit-badge">Direct match</span>
+      </div>
+      <div class="fit-proof">
+        <div class="fit-proof-headline">Built the data infrastructure so analysis could scale, not just ran the analysis</div>
+        <div class="fit-proof-body">I automated SQL workflows that were generating 40+ ad hoc requests per quarter. By building repeatable data pipelines, I eliminated the bottleneck entirely and cut reporting turnaround 58%. I also migrated a 23-campus BI stack from Oracle to Snowflake and AWS, cutting costs by $120K annually.</div>
+        <div class="fit-proof-quote">The dashboards I built were adopted for executive OKR tracking. That is the signal a PM hiring manager wants: did people actually use what you built?</div>
+        <div class="tag-row">
+          <span class="tag">SQL</span>
+          <span class="tag">Snowflake</span>
+          <span class="tag">AWS QuickSight</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">58% efficiency gain</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- R4 -->
+    <div class="fit-row fade-up">
+      <div class="fit-req">
+        <div>
+          <div class="fit-req-label">Tessera needs</div>
+          <div class="fit-req-text">Research emerging AI technologies and evaluate their application to enterprise workflows</div>
+        </div>
+        <span class="fit-badge">Live, right now</span>
+      </div>
+      <div class="fit-proof">
+        <div class="fit-proof-headline">Not studying AI tools. Building with them.</div>
+        <div class="fit-proof-body">I built an AI chatbot from scratch at Purdue, trained on course materials, deployed for 24/7 student support. I am currently evaluating LLM-powered tools for curriculum automation. My independent research at Purdue specifically examines how generative AI reshapes enterprise workflows and human-computer interaction. Microsoft AI Product Management certified.</div>
+        <div class="fit-proof-quote">Tessera automates complex workflows using multi-agent AI on SAP, Salesforce, and Workday. I understand both sides: the AI tool layer and the enterprise system layer. That combination is rare at the intern level.</div>
+        <div class="tag-row">
+          <span class="tag">AI chatbot development</span>
+          <span class="tag">LLM evaluation</span>
+          <span class="tag">Prompt engineering</span>
+          <span class="tag">HCI research</span>
+          <span class="tag">Microsoft AI PM cert</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- R5 -->
+    <div class="fit-row fade-up">
+      <div class="fit-req">
+        <div>
+          <div class="fit-req-label">Tessera needs</div>
+          <div class="fit-req-text">Own a project and present recommendations to company leadership</div>
+        </div>
+        <span class="fit-badge">Done twice</span>
+      </div>
+      <div class="fit-proof">
+        <div class="fit-proof-headline">Pitched to leadership and won $10K. Analyzed $9M and changed how it was spent.</div>
+        <div class="fit-proof-body">Ownership with executive visibility is not a stretch goal for me. I secured $10,000 in industry funding by pitching an AI curriculum initiative to leadership. Separately, I evaluated $9M in internship funding, identified underuse and revenue leakage, and presented optimization recommendations to university executives who acted on them.</div>
+        <div class="fit-proof-quote">A startup founder wants to know: can this person take a problem, figure it out without hand-holding, and come back with something worth acting on? I have done this twice with dollar amounts attached.</div>
+        <div class="tag-row">
+          <span class="tag">Executive presentations</span>
+          <span class="tag">Independent ownership</span>
+          <span class="tag">$10K funding secured</span>
+          <span class="tag">$9M analysis</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- THREE AUDIENCES -->
+<div style="position:relative; z-index:1; border-top: 1px solid var(--border);">
+  <div class="section-wrap">
+    <div class="s-label">Why I fit, from every angle</div>
+    <div class="audience-grid fade-up">
+      <div class="audience-card">
+        <div class="aud-role">For the founder</div>
+        <div class="aud-hook">High ownership is not something I am working toward. It is how I have always operated.</div>
+        <div class="aud-body">I scaled a brand new program to <strong>13 Fortune 500 customers</strong> in one semester at Tesla. I secured industry funding by building a pitch from scratch. I evaluated $9M in institutional spending with no one telling me how. At a Series A startup that moves fast and expects full ownership from day one, I will not need a ramp-up period.</div>
+      </div>
+      <div class="audience-card">
+        <div class="aud-role">For the head of product</div>
+        <div class="aud-hook">I understand the difference between writing requirements and writing requirements engineers actually build from.</div>
+        <div class="aud-body">At Tesla I wrote PRDs for a real-time diagnostics platform used by enterprise fleet operators. I understand scoping, tradeoffs, and what happens when ambiguous requirements hit a sprint. I have sat in the PRD-to-engineering handoff and know what breaks. <strong>I translate customer pain into buildable specs.</strong> That is the core PM skill, and I have done it under production pressure.</div>
+      </div>
+      <div class="audience-card">
+        <div class="aud-role">For the engineering lead</div>
+        <div class="aud-hook">I do not just manage engineers. I can read what they are building and have a real conversation about tradeoffs.</div>
+        <div class="aud-body">BS in Computer Science. I write SQL, Python, and have built real data pipelines on Snowflake and AWS. I built an AI chatbot end-to-end. I am currently researching how AI systems interact with enterprise workflows. <strong>I do not need a translator between me and the engineering team.</strong> I am a technical PM who understands both sides of the table.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOLY SHIT SECTION -->
+<div class="holy-shit">
+  <div class="section-wrap">
+    <div class="hs-label">What sets this apart</div>
+    <h2 class="hs-headline">Why Tessera specifically, not just any AI startup</h2>
+    <p class="hs-sub">Generic applications say "I'm passionate about AI." This is why Tessera's problem is the one I want to work on.</p>
+    <div class="hs-grid">
+      <div class="hs-cell">
+        <div class="hs-cell-num">01</div>
+        <div class="hs-cell-title">I understand enterprise data complexity</div>
+        <div class="hs-cell-body">I migrated a 23-campus Oracle stack to Snowflake and AWS. I know what "data quality and harmonization" means in practice, the messy schemas, the legacy systems that cannot be touched, the stakeholders who reject change. Tessera's product lives inside this exact environment.</div>
+      </div>
+      <div class="hs-cell">
+        <div class="hs-cell-num">02</div>
+        <div class="hs-cell-title">I have worked inside the systems Tessera integrates with</div>
+        <div class="hs-cell-body">Snowflake, AWS, Tableau, ServiceNow, Jira. These are not tools I read about. I have built production pipelines on them. When Tessera's PM team evaluates how their agents integrate with enterprise stacks, I can contribute informed opinions, not just questions.</div>
+      </div>
+      <div class="hs-cell">
+        <div class="hs-cell-num">03</div>
+        <div class="hs-cell-title">I defined a product MVP for an enterprise automation tool</div>
+        <div class="hs-cell-body">At Purdue I defined the MVP, stakeholder map, and success metrics for a Cisco enterprise network automation tool as a case study. That is Tessera's exact product category: AI-powered enterprise automation. I have already thought through this product problem from a PM lens.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-headline">
+        Ready to<br>
+        <span class="dim">modernize with</span><br>
+        confidence?
+      </h2>
+    </div>
+    <div class="cta-right">
+      <p class="cta-body">I am actively seeking a Fall 2026 PM internship and Tessera is at the top of my list. I would love to talk about what I can own from day one.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+        <a href="mailto:pprachi1510@gmail.com" class="btn-white">Send me a message</a>
+        <a href="https://www.linkedin.com/in/prachi-eva/" target="_blank" class="btn-outline-white">LinkedIn</a>
+      </div>
+      <div class="cta-contact-row">
+        <div class="contact-line">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          <a href="mailto:pprachi1510@gmail.com">pprachi1510@gmail.com</a>
+        </div>
+        <div class="contact-line">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <a href="https://www.linkedin.com/in/prachi-eva/" target="_blank">linkedin.com/in/prachi-eva</a>
+        </div>
+        <div class="contact-line">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          <a href="https://github.com/pprachi15" target="_blank">github.com/pprachi15</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Built for Tessera Labs — PM Internship 2026</span>
+  <span>Prachi (Eva) · <a href="mailto:pprachi1510@gmail.com">pprachi1510@gmail.com</a></span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
